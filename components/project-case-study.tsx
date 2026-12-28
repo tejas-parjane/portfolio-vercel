@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import type { Project } from "@/src/data/site";
 import { useReadingMode } from "@/components/site-shell";
 
@@ -33,6 +34,36 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       <div className="mt-8 border-y border-slate-200 py-4 text-sm leading-6 text-slate-700 dark:border-slate-800 dark:text-slate-200">
         <strong className="text-slate-900 dark:text-white">Scope · </strong>{project.scope}
       </div>
+
+      {project.slug === "revenueops-agent" ? (
+        <section aria-labelledby="product-preview-heading" className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-800">
+          <h2 id="product-preview-heading" className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">
+            Product preview
+          </h2>
+          <figure className="mt-4">
+            <a
+              href="/projects/revenueops-overview.png"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the RevenueOps Agent overview screenshot at full size"
+              className="block overflow-hidden border border-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 dark:border-slate-800 dark:focus-visible:outline-violet-300"
+            >
+              <Image
+                src="/projects/revenueops-overview.png"
+                alt="RevenueOps Agent overview dashboard with pipeline metrics, neglected opportunities, and recent activity"
+                width={1365}
+                height={654}
+                unoptimized
+                sizes="(max-width: 1023px) 100vw, 960px"
+                className="block h-auto w-full"
+              />
+            </a>
+            <figcaption className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              Overview from the live demo. The shared workspace uses seeded sample data and mock integrations by default.
+            </figcaption>
+          </figure>
+        </section>
+      ) : null}
 
       <div className="mt-10 space-y-10">
         <section className="border-t border-slate-200 pt-5 dark:border-slate-800">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useSyncExternalStore } from "react";
 import type { ReadingMode, Project } from "@/src/data/site";
@@ -211,6 +212,22 @@ export function StatTile({ value, label, scope }: { value: string; label: string
 }
 
 function ProjectCover({ project }: { project: Project }) {
+  if (project.slug === "revenueops-agent") {
+    return (
+      <div className="relative h-36 overflow-hidden border-b border-slate-200 bg-[#1b1712] dark:border-slate-800">
+        <Image
+          src="/projects/revenueops-overview.png"
+          alt="RevenueOps Agent overview dashboard with pipeline metrics and recent activity"
+          width={1365}
+          height={654}
+          unoptimized
+          sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+    );
+  }
+
   const stages = project.slug === "attention-os"
     ? ["Features", "Model", "Decision"]
     : project.slug === "forecasting-engine"
