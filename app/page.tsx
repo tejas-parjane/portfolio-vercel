@@ -106,7 +106,7 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col items-start justify-between gap-5 py-12 sm:flex-row sm:items-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Have a data problem worth solving?</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Have a problem that needs an intelligent system?</h2>
         <Link href="/contact" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-700 dark:bg-white dark:text-slate-900 dark:hover:bg-violet-100">
           Get in touch
         </Link>
