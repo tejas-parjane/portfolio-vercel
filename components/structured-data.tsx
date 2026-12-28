@@ -9,7 +9,6 @@ const structuredData = [
     url: siteConfig.url,
     jobTitle: "Applied AI Engineer",
     email: siteConfig.email,
-    telephone: siteConfig.phone,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Pune",

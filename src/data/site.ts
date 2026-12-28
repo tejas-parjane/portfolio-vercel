@@ -36,7 +36,6 @@ export const siteConfig = {
   role: "Applied AI Engineer",
   location: "Pune, India · Open to full-time AI roles",
   email: "tejasparjane7334@gmail.com",
-  phone: "+91 9096737334",
   url: "https://tejasparjane.vercel.app",
   github: "https://github.com/tejas-parjane",
   linkedin: "https://www.linkedin.com/in/tejas-parjane/",
