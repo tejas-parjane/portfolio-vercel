@@ -55,7 +55,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="relative z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#101116]">
+    <header className="relative z-30 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111113]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0 text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           Tejas.
@@ -222,7 +222,7 @@ function ProjectCover({ project }: { project: Project }) {
           : ["Question", "Evidence", "Answer"];
 
   return (
-    <div role="img" aria-label={`${project.title} workflow diagram: ${stages.join(" to ")}`} className="relative flex h-36 items-center justify-center overflow-hidden border-b border-slate-200 bg-[#f1f0ed] px-5 dark:border-slate-800 dark:bg-[#1b1c22]">
+    <div role="img" aria-label={`${project.title} workflow diagram: ${stages.join(" to ")}`} className="relative flex h-36 items-center justify-center overflow-hidden border-b border-slate-200 bg-[#ece8e1] px-5 dark:border-slate-800 dark:bg-[#222226]">
       <svg aria-hidden="true" viewBox="0 0 340 112" className="h-full w-full max-w-[340px]">
         <path d="M58 56h78m68 0h78" stroke="currentColor" className="text-slate-400 dark:text-slate-600" strokeWidth="1.5" strokeDasharray="4 5" />
         {[58, 170, 282].map((x, index) => (
@@ -251,7 +251,7 @@ export function ProjectCard({ project, reading }: { project: Project; reading?: 
           : "bg-violet-100 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300";
 
   return (
-    <article className="project-card group flex h-full flex-col border-t-2 border-slate-900 bg-white dark:border-slate-200 dark:bg-[#14161d]">
+    <article className="project-card group flex h-full flex-col border-t-2 border-slate-900 bg-white dark:border-slate-200 dark:bg-[#18181b]">
       <ProjectCover project={project} />
       <div className="flex flex-1 flex-col px-5 py-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">

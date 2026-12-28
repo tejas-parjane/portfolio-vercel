@@ -16,12 +16,12 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "#0c0d12",
-          color: "#f8fafc",
+          background: "#f5f3ef",
+          color: "#1b1b1d",
           fontFamily: "Arial, sans-serif",
         }}
       >
-        <div style={{ display: "flex", color: "#b7aaff", fontSize: 24, letterSpacing: 5, textTransform: "uppercase" }}>
+        <div style={{ display: "flex", color: "#9a4607", fontSize: 24, letterSpacing: 5, textTransform: "uppercase" }}>
           Applied AI · Product Engineering
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -30,11 +30,11 @@ export default function OpenGraphImage() {
             <br />
             engineered end to end.
           </div>
-          <div style={{ display: "flex", color: "#cbd5e1", fontSize: 30 }}>
+          <div style={{ display: "flex", color: "#625e57", fontSize: 30 }}>
             Tejas Parjane · Pune, India
           </div>
         </div>
-        <div style={{ display: "flex", color: "#94a3b8", fontSize: 22 }}>
+        <div style={{ display: "flex", color: "#777168", fontSize: 22 }}>
           AI agents · RAG · Machine learning · Decision systems
         </div>
       </div>
