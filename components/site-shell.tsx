@@ -212,14 +212,14 @@ export function StatTile({ value, label, scope }: { value: string; label: string
 }
 
 function ProjectCover({ project }: { project: Project }) {
-  if (project.slug === "revenueops-agent") {
+  if (project.screenshot) {
     return (
       <div className="relative h-36 overflow-hidden border-b border-slate-200 bg-[#1b1712] dark:border-slate-800">
         <Image
-          src="/projects/revenueops-overview.png"
-          alt="RevenueOps Agent overview dashboard with pipeline metrics and recent activity"
-          width={1365}
-          height={654}
+          src={project.screenshot.src}
+          alt={project.screenshot.alt}
+          width={project.screenshot.width}
+          height={project.screenshot.height}
           unoptimized
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
           className="h-full w-full object-cover object-center"
@@ -232,11 +232,9 @@ function ProjectCover({ project }: { project: Project }) {
     ? ["Features", "Model", "Decision"]
     : project.slug === "forecasting-engine"
       ? ["History", "Forecast", "Action"]
-      : project.slug === "revenueops-agent"
-        ? ["Investigate", "Approve", "Verify"]
-        : project.slug === "jaheeratech"
-          ? ["Campaigns", "Compare", "Decide"]
-          : ["Question", "Evidence", "Answer"];
+      : project.slug === "jaheeratech"
+        ? ["Campaigns", "Compare", "Decide"]
+        : ["Question", "Evidence", "Answer"];
 
   return (
     <div role="img" aria-label={`${project.title} workflow diagram: ${stages.join(" to ")}`} className="relative flex h-36 items-center justify-center overflow-hidden border-b border-slate-200 bg-[#ece8e1] px-5 dark:border-slate-800 dark:bg-[#222226]">

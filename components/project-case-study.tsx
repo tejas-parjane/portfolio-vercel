@@ -35,31 +35,31 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         <strong className="text-slate-900 dark:text-white">Scope · </strong>{project.scope}
       </div>
 
-      {project.slug === "revenueops-agent" ? (
+      {project.screenshot ? (
         <section aria-labelledby="product-preview-heading" className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-800">
           <h2 id="product-preview-heading" className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">
             Product preview
           </h2>
           <figure className="mt-4">
             <a
-              href="/projects/revenueops-overview.png"
+              href={project.screenshot.src}
               target="_blank"
               rel="noreferrer"
-              aria-label="Open the RevenueOps Agent overview screenshot at full size"
+              aria-label={`Open the ${project.title} screenshot at full size`}
               className="block overflow-hidden border border-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 dark:border-slate-800 dark:focus-visible:outline-violet-300"
             >
               <Image
-                src="/projects/revenueops-overview.png"
-                alt="RevenueOps Agent overview dashboard with pipeline metrics, neglected opportunities, and recent activity"
-                width={1365}
-                height={654}
+                src={project.screenshot.src}
+                alt={project.screenshot.alt}
+                width={project.screenshot.width}
+                height={project.screenshot.height}
                 unoptimized
                 sizes="(max-width: 1023px) 100vw, 960px"
                 className="block h-auto w-full"
               />
             </a>
             <figcaption className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Overview from the live demo. The shared workspace uses seeded sample data and mock integrations by default.
+              {project.screenshot.caption}
             </figcaption>
           </figure>
         </section>

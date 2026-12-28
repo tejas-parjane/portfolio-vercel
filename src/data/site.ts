@@ -18,6 +18,13 @@ export type Project = {
   summaryBusiness: string;
   scope: string;
   stack: string[];
+  screenshot?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption: string;
+  };
   github?: string;
   demo?: string;
   problemTechnical: string;
@@ -75,6 +82,13 @@ export const projects: Project[] = [
     stack: ["Python", "LangGraph", "FastAPI", "PostgreSQL", "Redis", "Celery", "React"],
     github: "https://github.com/tejas-parjane/revenueops-agent",
     demo: "https://revenueopsagent-tejas-parjane.vercel.app/",
+    screenshot: {
+      src: "/projects/revenueops-overview.png",
+      alt: "RevenueOps Agent overview dashboard with pipeline metrics, neglected opportunities, and recent activity",
+      width: 1365,
+      height: 654,
+      caption: "Overview from the live demo. The shared workspace uses seeded sample data and mock integrations by default.",
+    },
     problemTechnical:
       "Revenue work is split across CRM records, email, spreadsheets, and activity history. A useful recommendation needs traceable evidence and a safe path from investigation to an external action.",
     problemBusiness:
@@ -297,6 +311,13 @@ export const projects: Project[] = [
       "The project emphasizes grounding, citation coverage, and governed query construction rather than raw model creativity.",
     stack: ["Python", "LangChain", "FastAPI", "PostgreSQL", "pgvector", "PyTorch", "Docker"],
     github: "https://github.com/tejas-parjane/business-intelligent-rag-agent",
+    screenshot: {
+      src: "/projects/bi-rag-analytics.png",
+      alt: "Business Intelligence RAG Agent analytics dashboard showing retrieval metrics, strategy mix, and recent query traces",
+      width: 1920,
+      height: 920,
+      caption: "Analytics and query traces from the live demo; displayed metrics reflect the demo workspace at capture time.",
+    },
     problemTechnical:
       "Design a retrieval workflow that blends business documents, structured revenue data, and KPI definitions while preventing unsafe model-generated SQL.",
     problemBusiness:
