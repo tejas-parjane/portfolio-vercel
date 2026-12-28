@@ -34,6 +34,9 @@ export default function Home() {
             <Link href="/contact" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-500 dark:border-slate-700 dark:text-slate-200">
               Get in touch
             </Link>
+            <Link href="/resume" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-500 dark:border-slate-700 dark:text-slate-200">
+              View resume
+            </Link>
             <a href={siteConfig.github} target="_blank" rel="noreferrer" className="px-1 py-3 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-violet-700 dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-violet-300">GitHub</a>
             <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" className="px-1 py-3 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-violet-700 dark:text-slate-200 dark:decoration-slate-700 dark:hover:text-violet-300">LinkedIn</a>
           </div>
