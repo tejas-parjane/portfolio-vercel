@@ -38,11 +38,11 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
           <div className="grid gap-8 lg:grid-cols-[0.65fr_1.35fr]">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Problem</div>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Problem</h2>
               <p className="mt-4 text-base leading-7 text-slate-700 dark:text-slate-200">{problem}</p>
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Architecture</div>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Architecture</h2>
               <div className="mt-4 border border-slate-200 bg-slate-100 p-6 font-mono text-sm leading-7 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200">
                 {project.approach}
               </div>
@@ -51,7 +51,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </section>
 
         <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Engineering</div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Engineering</h2>
           <ul className="mt-4 space-y-3 text-base leading-7 text-slate-700 dark:text-slate-200">
             {engineering.map((item) => (
               <li key={item} className="flex gap-3">
@@ -64,7 +64,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       </div>
 
       <section className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-800">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Key decisions</div>
+        <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Key decisions</h2>
         <ul className="mt-4 space-y-3 text-base leading-7 text-slate-700 dark:text-slate-200">
           {project.decisions.map((decision) => (
             <li key={decision} className="flex gap-3">
@@ -76,7 +76,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       </section>
 
       <section className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-800">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Evaluation</div>
+        <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Evaluation</h2>
         <div className="mt-4 overflow-x-auto border-y border-slate-200 dark:border-slate-800">
           <table className="min-w-full text-left text-sm text-slate-700 dark:text-slate-200">
             <thead>
@@ -100,7 +100,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       </section>
 
       <section className="mt-10 border-t border-slate-200 pt-5 dark:border-slate-800">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Results</div>
+        <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Results</h2>
         <ul className="mt-4 space-y-3 text-base leading-7 text-slate-700 dark:text-slate-200">
           {results.map((item) => (
             <li key={item} className="flex gap-3">
@@ -113,7 +113,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
         <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Limitations</div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Limitations</h2>
           <ul className="mt-4 space-y-3 text-base leading-7 text-slate-700 dark:text-slate-200">
             {limitations.map((item) => (
               <li key={item} className="flex gap-3">
@@ -125,7 +125,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </section>
 
         <section className="border-t border-slate-200 pt-5 dark:border-slate-800">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Stack</div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">Stack</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {project.stack.map((item) => (
               <span key={item} className="border border-slate-200 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-600 dark:border-slate-700 dark:text-slate-300">
@@ -142,9 +142,6 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         ) : null}
         {project.demo ? (
           <a href={project.demo} target="_blank" rel="noreferrer" className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">Live demo</a>
-        ) : null}
-        {project.apiDocs ? (
-          <a href={project.apiDocs} target="_blank" rel="noreferrer" className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">API documentation</a>
         ) : null}
         <Link href="/projects" className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">Back to projects</Link>
       </div>

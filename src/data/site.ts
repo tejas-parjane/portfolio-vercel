@@ -20,7 +20,6 @@ export type Project = {
   stack: string[];
   github?: string;
   demo?: string;
-  apiDocs?: string;
   problemTechnical: string;
   problemBusiness: string;
   approach: string;
@@ -35,8 +34,10 @@ export type Project = {
 export const siteConfig = {
   name: "Tejas Parjane",
   role: "Applied AI Engineer",
-  location: "Pune, India · Open to full-time opportunities",
-  email: "tejas.parjane@gmail.com",
+  location: "Pune, India · Open to full-time AI roles",
+  email: "tejasparjane7334@gmail.com",
+  phone: "+91 9096737334",
+  url: "https://tejasparjane.vercel.app",
   github: "https://github.com/tejas-parjane",
   linkedin: "https://www.linkedin.com/in/tejas-parjane/",
   x: "https://x.com/tejasparjane",
@@ -72,10 +73,9 @@ export const projects: Project[] = [
       "Helps revenue teams spot neglected opportunities and safely follow up, with human review before actions touch connected systems.",
     scope:
       "Live demo uses seeded sample workspace data and mock integrations by default; it is a demonstration system, not a production-readiness claim.",
-    stack: ["Python", "LangGraph", "FastAPI", "PostgreSQL", "Redis", "Celery"],
+    stack: ["Python", "LangGraph", "FastAPI", "PostgreSQL", "Redis", "Celery", "React"],
     github: "https://github.com/tejas-parjane/revenueops-agent",
     demo: "https://revenueopsagent-tejas-parjane.vercel.app/",
-    apiDocs: "https://revenueops-api-8iwn.onrender.com/docs",
     problemTechnical:
       "Revenue work is split across CRM records, email, spreadsheets, and activity history. A useful recommendation needs traceable evidence and a safe path from investigation to an external action.",
     problemBusiness:
@@ -191,8 +191,9 @@ export const projects: Project[] = [
       "A decision system for identifying where human attention and follow-up actions could improve retention and revenue outcomes.",
     scope:
       "Synthetic retention and monetization data; ROC-AUC is the evaluation metric, not production performance.",
-    stack: ["Python", "XGBoost", "Scikit-learn", "FastAPI", "Streamlit"],
+    stack: ["Python", "Pandas", "Scikit-learn", "XGBoost", "FastAPI", "Streamlit"],
     github: "https://github.com/tejas-parjane/attention-os",
+    demo: "https://tejas-parjane.github.io/attention-os",
     problemTechnical:
       "Build a predictive decision layer that compares multiple algorithms while respecting temporal leakage boundaries and preserving a clear model selection process.",
     problemBusiness:
@@ -210,19 +211,26 @@ export const projects: Project[] = [
     ],
     limitations: [
       "Retention and monetization data are synthetic; results are not production performance.",
-      "CV and repository README report different held-out ROC-AUC values; no single score is published here.",
+      "The CV reports ROC-AUC of 0.84 for retention and 0.89 for monetization, while the repository README reports different values; reconcile before treating them as canonical benchmarks.",
+      "The CV reports a +0.143 offline variant difference (p < 0.0001) on synthetic data; this is not a production or causal outcome.",
     ],
     evaluation: [
       {
-        metric: "ROC-AUC",
+        metric: "ROC-AUC (CV-reported)",
         method: "Chronological 70/15/15 split",
-        interpretation: "CV and repository README report different hold-out values; reconcile before publishing a score.",
+        interpretation: "0.84 retention / 0.89 monetization on synthetic data; repository README figures differ.",
+      },
+      {
+        metric: "Offline variant comparison (CV-reported)",
+        method: "Welch's t-test",
+        interpretation: "+0.143 measured difference, p < 0.0001 on synthetic data; not a production or causal result.",
       },
     ],
     resultsTechnical: [
       "Chronological 70/15/15 split with leakage-safe rolling features.",
       "Logistic Regression, Random Forest, and XGBoost compared on the same hold-out set.",
-      "Deterministic decision engine and offline evaluation with Welch's t-test.",
+      "CV-reported ROC-AUC: 0.84 retention and 0.89 monetization on synthetic data; repository README figures differ.",
+      "CV-reported offline variant comparison: +0.143 (Welch's t-test, p < 0.0001) on synthetic data.",
     ],
     resultsBusiness: [
       "A clear decision brief for prioritizing outreach and retention actions.",
@@ -288,7 +296,7 @@ export const projects: Project[] = [
       "An AI assistant that helps business teams answer metric questions with citations and defensible calculations.",
     scope:
       "The project emphasizes grounding, citation coverage, and governed query construction rather than raw model creativity.",
-    stack: ["Python", "FastAPI", "SQL", "LLM APIs", "Docker"],
+    stack: ["Python", "LangChain", "FastAPI", "PostgreSQL", "pgvector", "PyTorch", "Docker"],
     github: "https://github.com/tejas-parjane/business-intelligent-rag-agent",
     problemTechnical:
       "Design a retrieval workflow that blends business documents, structured revenue data, and KPI definitions while preventing unsafe model-generated SQL.",
@@ -428,35 +436,35 @@ export const projects: Project[] = [
 export const experience = [
   {
     company: "Savytics",
-    role: "Freelance AI Engineer",
+    role: "AI Product Engineer (Freelance)",
     period: "Feb 2026 – Present",
     location: "Remote",
     description:
-      "JaheeraTech, AI-powered advertising intelligence for Meta Ads. Unified spend, conversions, CPA and ROAS data into analytics workflows and API-backed automation.",
+      "Building JaheeraTech, an AI-powered advertising intelligence platform that consolidates Meta Ads campaign performance and supports marketing decisions.",
     whatChanged:
-      "I create the data flows and AI-assisted analytical layer that makes the client’s advertising performance easier to understand and act on.",
+      "Developing backend workflows and API integrations for spend, conversions, CPA and ROAS, including seven-day comparisons and change detection.",
     stack: ["Python", "SQL", "REST APIs", "LLM APIs", "FastAPI"],
   },
   {
     company: "TSL Consulting Pvt. Ltd.",
     role: "Data Analyst",
     period: "Jul 2023 – Mar 2026",
-    location: "Pune",
+    location: "Pune, India",
     description:
-      "Analysed 20+ B2B client accounts, automated recurring reporting workflows and built Power BI dashboards for KPI monitoring and stakeholder decision-making.",
+      "Analyzed datasets across 30+ B2B technology client accounts using Python, SQL and exploratory analysis to surface trends, anomalies and business opportunities.",
     whatChanged:
-      "I converted recurring manual reporting into governed SQL and Python processes, reducing time spent on repetitive analysis while improving reporting consistency.",
+      "Automated extraction, transformation and validation workflows, reducing manual reporting effort by more than 15 hours per week.",
     stack: ["SQL", "Python", "Power BI", "Excel", "Stakeholder reporting"],
   },
   {
-    company: "Earlier analyst role",
-    role: "Data Analyst",
+    company: "Jade Global",
+    role: "Associate Analyst",
     period: "May 2022 – Nov 2022",
-    location: "Pune",
+    location: "Pune, India",
     description:
-      "Prepared, cleaned and validated datasets for machine learning training and anomaly investigation using SQL and advanced Excel workflows.",
+      "Prepared, cleaned, transformed and validated datasets for machine-learning model training and operational analysis.",
     whatChanged:
-      "I improved data quality and prep consistency so downstream model and analysis work was based on a more trustworthy dataset.",
+      "Used SQL and advanced Excel to investigate data patterns and anomalies and support reliable modeling workflows.",
     stack: ["SQL", "Excel", "Data validation", "Data prep"],
   },
 ];
@@ -471,12 +479,12 @@ export const skills = {
     "Forecasting",
   ],
   ai: [
-    "LLM application design",
-    "RAG systems",
-    "Prompt and tool evaluation",
-    "Governed SQL",
-    "Metric design",
-    "Decision support",
+    "LLM APIs",
+    "LangChain",
+    "RAG architectures",
+    "Embeddings and vector search",
+    "AI agent evaluation",
+    "Decision-support products",
   ],
   ml: [
     "Logistic Regression",
@@ -488,11 +496,11 @@ export const skills = {
   ],
   infra: [
     "Docker",
-    "GitHub Actions",
     "REST APIs",
-    "Streamlit",
-    "Automation",
-    "Experiment tracking",
+    "PostgreSQL",
+    "pgvector",
+    "FastAPI",
+    "pytest and CI/CD",
   ],
 };
 
@@ -500,14 +508,14 @@ export const education = [
   {
     title: "MBA, Data Science",
     school: "Amity University Online",
-    period: "Jan 2026 – Nov 2026",
+    period: "Jan 2026 – Apr 2026",
     detail: "CGPA 7.88/10",
   },
   {
-    title: "BCA",
-    school: "Bharati Vidyapeeth",
-    period: "2018 – 2021",
-    detail: "Computer applications and analytics foundation",
+    title: "Bachelor of Computer Applications (BCA)",
+    school: "Bharati Vidyapeeth University",
+    period: "Jul 2018 – Oct 2021",
+    detail: "CGPA 8.03/10",
   },
 ];
 
@@ -529,9 +537,10 @@ export const homeBullets = {
     "API-backed dashboards and automation",
   ],
   openTo: [
-    "Associate / Applied Data Scientist roles",
-    "AI engineering projects",
-    "Analytics-to-ML transitions",
-    "Freelance ad-analytics work",
+    "AI Engineer",
+    "Applied AI Engineer",
+    "AI Product Engineer",
+    "AI Agent Engineer",
+    "AI Solutions Engineer",
   ],
 };

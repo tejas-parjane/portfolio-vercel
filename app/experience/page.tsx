@@ -1,5 +1,12 @@
 import { SectionHeading } from "@/components/site-shell";
 import { experience } from "@/src/data/site";
+import { createPageMetadata } from "@/src/data/metadata";
+
+export const metadata = createPageMetadata({
+  title: "Experience",
+  description: "Professional experience in AI product engineering, data analytics and machine-learning data preparation.",
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   return (
@@ -7,7 +14,7 @@ export default function ExperiencePage() {
       <SectionHeading
         eyebrow="Experience"
         title="From analytics operations to applied AI systems."
-        copy="I work across the bridge between business questions, evidence, and evaluation-driven ML or AI application design."
+        copy="Experience across freelance AI product engineering, B2B data analytics and machine-learning data preparation."
       />
 
       <div className="space-y-6">

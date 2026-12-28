@@ -64,6 +64,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={item.href === "/contact"
                 ? "rounded-full bg-slate-900 px-4 py-2 text-white transition-colors hover:bg-violet-700 dark:bg-white dark:text-slate-900 dark:hover:bg-violet-100"
                 : pathname === item.href
@@ -80,14 +81,14 @@ export function SiteHeader() {
         </div>
       </div>
       <details className="mobile-menu group border-t border-slate-200 px-4 py-2 md:hidden dark:border-slate-800">
-        <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-700 dark:text-slate-200">
+        <summary className="mx-auto flex min-h-11 max-w-6xl cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-700 dark:text-slate-200">
           <span>Menu</span>
           <span aria-hidden="true" className="menu-indicator text-lg leading-none group-open:rotate-45">+</span>
         </summary>
         <div className="mobile-menu-panel">
           <nav aria-label="Mobile navigation" className="mx-auto grid max-w-6xl gap-1 overflow-hidden pb-2 pt-3">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="rounded-lg px-3 py-3 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
                 {item.label}
               </Link>
             ))}
@@ -106,6 +107,7 @@ export function ReadingToggle() {
       type="button"
       className="flex items-center gap-2 rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 transition hover:border-slate-400 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500"
       aria-pressed={mode === "business"}
+      aria-label="Business-friendly project copy"
       onClick={() => setMode((current) => (current === "technical" ? "business" : "technical"))}
     >
       <span>{mode === "technical" ? "Technical" : "Business"}</span>
@@ -191,7 +193,7 @@ export function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; titl
   return (
     <div className="mb-8 space-y-3">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{eyebrow}</p>
-      <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">{title}</h2>
+      <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">{title}</h1>
       {copy ? <p className="max-w-2xl text-base text-slate-600 dark:text-slate-300">{copy}</p> : null}
     </div>
   );
@@ -219,7 +221,7 @@ function ProjectCover({ project }: { project: Project }) {
           : ["Question", "Evidence", "Answer"];
 
   return (
-    <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-slate-200 bg-[#f1f0ed] px-5 dark:border-slate-800 dark:bg-[#1b1c22]">
+    <div role="img" aria-label={`${project.title} workflow diagram: ${stages.join(" to ")}`} className="relative flex h-36 items-center justify-center overflow-hidden border-b border-slate-200 bg-[#f1f0ed] px-5 dark:border-slate-800 dark:bg-[#1b1c22]">
       <svg aria-hidden="true" viewBox="0 0 340 112" className="h-full w-full max-w-[340px]">
         <path d="M58 56h78m68 0h78" stroke="currentColor" className="text-slate-400 dark:text-slate-600" strokeWidth="1.5" strokeDasharray="4 5" />
         {[58, 170, 282].map((x, index) => (
@@ -230,7 +232,6 @@ function ProjectCover({ project }: { project: Project }) {
           </g>
         ))}
       </svg>
-      <span className="sr-only">{project.title} system flow diagram</span>
     </div>
   );
 }
@@ -335,12 +336,13 @@ export function OpenToList() {
 
 export function ProjectFilter({ onChange, active }: { onChange: (filter: string) => void; active: string }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
       {projectCategories.map((category) => (
         <button
           key={category}
           type="button"
           onClick={() => onChange(category)}
+          aria-pressed={category === active}
           className={category === active ? "rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-slate-900" : "rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:text-slate-200"}
         >
           {category}
@@ -364,7 +366,7 @@ export function BusinessFooter() {
         <div className="flex flex-wrap gap-4 text-sm">
           <a href={siteConfig.linkedin} target="_blank" rel="noreferrer" className="hover:text-slate-900 dark:hover:text-white">LinkedIn</a>
           <a href={siteConfig.github} target="_blank" rel="noreferrer" className="hover:text-slate-900 dark:hover:text-white">GitHub</a>
-          <a href="mailto:tejas.parjane@gmail.com" className="hover:text-slate-900 dark:hover:text-white">Email</a>
+          <a href={`mailto:${siteConfig.email}`} className="hover:text-slate-900 dark:hover:text-white">Email</a>
         </div>
       </div>
     </footer>

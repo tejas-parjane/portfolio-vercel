@@ -22,7 +22,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-5 text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-200">
-            Applied AI Engineer <span aria-hidden="true">·</span> Agent Engineering <span aria-hidden="true">·</span> AI Product Development
+            AI Engineer <span aria-hidden="true">·</span> Applied AI <span aria-hidden="true">·</span> AI Product Engineering
           </p>
 
           <HomeHeroSubline />
@@ -89,7 +89,7 @@ export default function Home() {
             </div>
             <div>
               <div className="font-semibold text-slate-900 dark:text-white">MBA Data Science</div>
-              <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">Amity University Online · ends Nov 2026</div>
+              <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">Amity University Online · MBA Data Science · CGPA 7.88/10</div>
             </div>
           </div>
         </div>
