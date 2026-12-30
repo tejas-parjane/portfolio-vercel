@@ -313,10 +313,10 @@ export const projects: Project[] = [
     github: "https://github.com/tejas-parjane/business-intelligent-rag-agent",
     screenshot: {
       src: "/projects/bi-rag-analytics.png",
-      alt: "Business Intelligence RAG Agent analytics dashboard showing retrieval metrics, strategy mix, and recent query traces",
+      alt: "Business Intelligence RAG Agent Ask Workspace showing guided analysis controls and example business questions",
       width: 1920,
-      height: 920,
-      caption: "Analytics and query traces from the live demo; displayed metrics reflect the demo workspace at capture time.",
+      height: 918,
+      caption: "Ask Workspace with guided retrieval modes, guarded SQL controls, and example business questions.",
     },
     problemTechnical:
       "Design a retrieval workflow that blends business documents, structured revenue data, and KPI definitions while preventing unsafe model-generated SQL.",
